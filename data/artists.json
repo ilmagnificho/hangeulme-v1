@@ -1,0 +1,181 @@
+{
+  "artists": [
+    {
+      "id": "bts",
+      "name": "BTS",
+      "nameKr": "방탄소년단",
+      "songs": [
+        {
+          "id": "dynamite",
+          "title": "Dynamite",
+          "titleKr": "다이너마이트",
+          "phrases": [
+            { "korean": "방탄소년단", "romanization": "bang-tan-so-nyeon-dan", "meaning": "BTS (Bulletproof Boy Scouts)" },
+            { "korean": "보라해", "romanization": "bo-ra-hae", "meaning": "I Purple You" },
+            { "korean": "영원히 함께", "romanization": "yeong-won-hi ham-kke", "meaning": "Together Forever" },
+            { "korean": "불타오르네", "romanization": "bul-ta-o-reu-ne", "meaning": "Fire / Burning Up" },
+            { "korean": "사랑해", "romanization": "sa-rang-hae", "meaning": "I Love You" }
+          ]
+        },
+        {
+          "id": "butter",
+          "title": "Butter",
+          "titleKr": "버터",
+          "phrases": [
+            { "korean": "너를 녹여", "romanization": "neo-reul nok-yeo", "meaning": "Melt You" },
+            { "korean": "부드럽게", "romanization": "bu-deu-reop-ge", "meaning": "Smoothly" },
+            { "korean": "빛나는 너", "romanization": "bit-na-neun neo", "meaning": "Shining You" }
+          ]
+        },
+        {
+          "id": "spring-day",
+          "title": "Spring Day",
+          "titleKr": "봄날",
+          "phrases": [
+            { "korean": "보고 싶다", "romanization": "bo-go sip-da", "meaning": "I Miss You" },
+            { "korean": "꽃이 피면", "romanization": "kkot-i pi-myeon", "meaning": "When Flowers Bloom" },
+            { "korean": "눈물이 나", "romanization": "nun-mul-i na", "meaning": "Tears Fall" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "blackpink",
+      "name": "BLACKPINK",
+      "nameKr": "블랙핑크",
+      "songs": [
+        {
+          "id": "how-you-like-that",
+          "title": "How You Like That",
+          "titleKr": "하우 유 라잌 댓",
+          "phrases": [
+            { "korean": "블랙핑크", "romanization": "beul-laek-ping-keu", "meaning": "BLACKPINK" },
+            { "korean": "어떻게", "romanization": "eo-tteo-ke", "meaning": "How" },
+            { "korean": "올라가", "romanization": "ol-la-ga", "meaning": "Going Up" }
+          ]
+        },
+        {
+          "id": "pink-venom",
+          "title": "Pink Venom",
+          "titleKr": "핑크 베놈",
+          "phrases": [
+            { "korean": "독이 돼", "romanization": "dok-i dwae", "meaning": "Become Poison" },
+            { "korean": "멈출 수 없어", "romanization": "meom-chul su eop-seo", "meaning": "Can't Stop" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "newjeans",
+      "name": "NewJeans",
+      "nameKr": "뉴진스",
+      "songs": [
+        {
+          "id": "super-shy",
+          "title": "Super Shy",
+          "titleKr": "슈퍼 샤이",
+          "phrases": [
+            { "korean": "뉴진스", "romanization": "nyu-jin-seu", "meaning": "NewJeans" },
+            { "korean": "부끄러워", "romanization": "bu-kkeu-reo-wo", "meaning": "Shy / Embarrassed" },
+            { "korean": "눈을 못 봐", "romanization": "nun-eul mot bwa", "meaning": "Can't Look at Your Eyes" }
+          ]
+        },
+        {
+          "id": "hype-boy",
+          "title": "Hype Boy",
+          "titleKr": "하입 보이",
+          "phrases": [
+            { "korean": "널 원해", "romanization": "neol won-hae", "meaning": "I Want You" },
+            { "korean": "미치겠어", "romanization": "mi-chi-ges-seo", "meaning": "Going Crazy" }
+          ]
+        },
+        {
+          "id": "ditto",
+          "title": "Ditto",
+          "titleKr": "디토",
+          "phrases": [
+            { "korean": "나도 그래", "romanization": "na-do geu-rae", "meaning": "Me Too / Same Here" },
+            { "korean": "좋아해", "romanization": "jo-a-hae", "meaning": "I Like You" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aespa",
+      "name": "aespa",
+      "nameKr": "에스파",
+      "songs": [
+        {
+          "id": "supernova",
+          "title": "Supernova",
+          "titleKr": "슈퍼노바",
+          "phrases": [
+            { "korean": "에스파", "romanization": "e-seu-pa", "meaning": "aespa" },
+            { "korean": "빛이 나", "romanization": "bit-i na", "meaning": "Shining" },
+            { "korean": "폭발해", "romanization": "pok-bal-hae", "meaning": "Explode" }
+          ]
+        },
+        {
+          "id": "next-level",
+          "title": "Next Level",
+          "titleKr": "넥스트 레벨",
+          "phrases": [
+            { "korean": "다음 단계", "romanization": "da-eum dan-gye", "meaning": "Next Level" },
+            { "korean": "갈게 높이", "romanization": "gal-ge nop-i", "meaning": "Going Higher" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stray-kids",
+      "name": "Stray Kids",
+      "nameKr": "스트레이 키즈",
+      "songs": [
+        {
+          "id": "gods-menu",
+          "title": "God's Menu",
+          "titleKr": "신메뉴",
+          "phrases": [
+            { "korean": "스키즈", "romanization": "seu-ki-jeu", "meaning": "SKZ (Stray Kids)" },
+            { "korean": "맛있게", "romanization": "mas-it-ge", "meaning": "Deliciously" },
+            { "korean": "요리해", "romanization": "yo-ri-hae", "meaning": "Cooking" }
+          ]
+        },
+        {
+          "id": "back-door",
+          "title": "Back Door",
+          "titleKr": "백 도어",
+          "phrases": [
+            { "korean": "문을 열어", "romanization": "mun-eul yeol-eo", "meaning": "Open the Door" },
+            { "korean": "들어가", "romanization": "deul-eo-ga", "meaning": "Go In" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ive",
+      "name": "IVE",
+      "nameKr": "아이브",
+      "songs": [
+        {
+          "id": "eleven",
+          "title": "ELEVEN",
+          "titleKr": "일레븐",
+          "phrases": [
+            { "korean": "아이브", "romanization": "a-i-beu", "meaning": "IVE" },
+            { "korean": "난 너의", "romanization": "nan neo-ui", "meaning": "I Am Yours" }
+          ]
+        },
+        {
+          "id": "love-dive",
+          "title": "Love Dive",
+          "titleKr": "러브 다이브",
+          "phrases": [
+            { "korean": "사랑에 빠져", "romanization": "sa-rang-e ppa-jyeo", "meaning": "Falling in Love" },
+            { "korean": "깊이 들어가", "romanization": "gip-i deul-eo-ga", "meaning": "Going Deep" }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,585 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0F172A;
+  --foreground: #ffffff;
+  --primary: #7C3AED;
+  --secondary: #F472B6;
+  --accent-purple: #8B5CF6;
+  --accent-pink: #EC4899;
+  --card-dark: #1E293B;
+  --font-pretendard: 'Pretendard', system-ui, sans-serif;
+  --font-nanum-pen: 'NanumBarunPen', 'Nanum Pen Script', cursive;
+  --font-korean-serif: 'Noto Serif KR', serif;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-pretendard);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-pretendard);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ===== GRID SYSTEM (Writing Practice) ===== */
+
+/* Base Grid Cell */
+.writing-grid-cell {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: white;
+  border: 1px solid #333;
+  overflow: hidden;
+}
+
+/* Dotted Crosshair Guide */
+.writing-grid-cell::before,
+.writing-grid-cell::after {
+  content: '';
+  position: absolute;
+  background-color: #ff0000;
+  /* Red guide lines like in references */
+  opacity: 0.3;
+}
+
+/* Vertical dotted line */
+.writing-grid-cell::before {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  transform: translateX(-50%);
+  border-left: 1px dashed #ff0000;
+  background: transparent;
+}
+
+/* Horizontal dotted line */
+.writing-grid-cell::after {
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  transform: translateY(-50%);
+  border-top: 1px dashed #ff0000;
+  background: transparent;
+}
+
+/* Diagonal guide (Optional, for advanced mode) */
+.writing-grid-cell.diagonal::before,
+.writing-grid-cell.diagonal::after {
+  /* Complex to do purely with clean CSS borders, stick to crosshair for now */
+}
+
+/* Characters in Grid */
+.grid-char {
+  font-family: var(--font-nanum-pen);
+  /* Hand-writing style */
+  font-size: 70%;
+  /* Relative to cell size */
+  line-height: 1;
+  z-index: 10;
+  color: #000;
+}
+
+.grid-char-trace {
+  color: #d1d5db;
+  /* Light gray for tracing */
+}
+
+/* Print-Specific Styles (Hidden on Screen) */
+.print-container {
+  position: absolute;
+  top: -9999px;
+  left: -9999px;
+  width: 210mm;
+  /* A4 width */
+  min-height: 297mm;
+  /* A4 height */
+  background: white;
+  color: black;
+  padding: 20mm;
+}
+
+/* ===== STITCH DESIGN SYSTEM (Existing) ===== */
+/* ... (Retaining previous Stitch styles below) ... */
+
+/* Ambient Light Spheres (Background Glow) */
+.ambient-light {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  pointer-events: none;
+  opacity: 0.4;
+}
+
+.ambient-light-purple {
+  background: var(--accent-purple);
+  width: 500px;
+  height: 500px;
+}
+
+.ambient-light-pink {
+  background: var(--accent-pink);
+  width: 400px;
+  height: 400px;
+}
+
+/* Neon Gradient */
+.neon-gradient {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+}
+
+.neon-gradient-text {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glass Panel (Enhanced Glassmorphism) */
+.glass-panel {
+  background: rgba(30, 41, 59, 0.4);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-panel-hover:hover {
+  background: rgba(30, 41, 59, 0.6);
+  border-color: rgba(255, 255, 255, 0.15);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px -10px rgba(139, 92, 246, 0.2);
+}
+
+/* Legacy glass-card support */
+.glass-card {
+  background: rgba(30, 41, 59, 0.5);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.glass-card:hover {
+  border-color: rgba(139, 92, 246, 0.3);
+  box-shadow: 0 20px 40px -10px rgba(139, 92, 246, 0.15);
+  transform: translateY(-4px);
+}
+
+/* Large Watermark Text */
+.watermark-text {
+  -webkit-text-stroke: 2px rgba(255, 255, 255, 0.03);
+  color: transparent;
+  font-weight: 900;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Text Glow Effects */
+.text-glow {
+  text-shadow: 0 0 20px rgba(139, 92, 246, 0.5);
+}
+
+.text-glow-pink {
+  text-shadow: 0 0 20px rgba(236, 72, 153, 0.5);
+}
+
+/* Floating Header (Pill Style) */
+.floating-header {
+  background: rgba(30, 41, 59, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 9999px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Neon Button (Primary) */
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  border-radius: 9999px;
+  padding: 16px 32px;
+  font-weight: 700;
+  color: white;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  box-shadow: 0 0 30px rgba(124, 58, 237, 0.4);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.btn-primary:hover::before {
+  left: 100%;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 8px 40px rgba(124, 58, 237, 0.5);
+}
+
+.btn-primary:active {
+  transform: translateY(0) scale(0.98);
+  box-shadow: 0 0 20px rgba(124, 58, 237, 0.4);
+}
+
+/* Secondary Button (Ghost) */
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 9999px;
+  padding: 16px 32px;
+  font-weight: 700;
+  color: white;
+  backdrop-filter: blur(8px);
+  transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Selection Card (Mode Cards) */
+.selection-card {
+  background: rgba(30, 41, 59, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  padding: 24px;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.selection-card:hover {
+  background: rgba(30, 41, 59, 0.7);
+  border-color: rgba(139, 92, 246, 0.4);
+  box-shadow: 0 20px 40px -10px rgba(139, 92, 246, 0.2);
+  transform: translateY(-4px);
+}
+
+.selection-card:active {
+  transform: translateY(0);
+}
+
+.selection-card.selected {
+  background: rgba(139, 92, 246, 0.15);
+  border-color: var(--accent-purple);
+  box-shadow: 0 0 30px rgba(139, 92, 246, 0.25);
+}
+
+/* Step Card with Background Number */
+.step-card {
+  position: relative;
+}
+
+.step-card .step-number {
+  position: absolute;
+  top: -24px;
+  right: -24px;
+  font-size: 120px;
+  font-weight: 900;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.03);
+  user-select: none;
+  pointer-events: none;
+  transition: color 0.3s ease;
+}
+
+.step-card:hover .step-number {
+  color: rgba(255, 255, 255, 0.08);
+}
+
+/* Input Field (Enhanced with Glow) */
+.input-field {
+  background: rgba(30, 41, 59, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 20px 24px;
+  color: white;
+  font-size: 1.125rem;
+  width: 100%;
+  transition: all 0.3s ease;
+}
+
+.input-field:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 25px rgba(124, 58, 237, 0.25);
+}
+
+.input-field::placeholder {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+/* Large Input (Name Entry) */
+.input-large {
+  background: rgba(30, 41, 59, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 24px 48px;
+  color: white;
+  font-size: 1.75rem;
+  font-weight: 500;
+  text-align: center;
+  width: 100%;
+  transition: all 0.3s ease;
+}
+
+.input-large:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 30px rgba(124, 58, 237, 0.3);
+}
+
+.input-large::placeholder {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+/* Decorative Corner Elements */
+.decor-corners::before,
+.decor-corners::after {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: rgba(124, 58, 237, 0.5);
+  pointer-events: none;
+}
+
+.decor-corners::before {
+  top: -1px;
+  right: -1px;
+  border-top: 2px solid;
+  border-right: 2px solid;
+  border-top-right-radius: 8px;
+}
+
+.decor-corners::after {
+  bottom: -1px;
+  left: -1px;
+  border-bottom: 2px solid;
+  border-left: 2px solid;
+  border-bottom-left-radius: 8px;
+}
+
+/* Live Preview Indicator */
+.live-indicator {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.live-indicator-dot {
+  width: 6px;
+  height: 6px;
+  background: #22C55E;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Progress Bar with Neon Glow */
+.progress-bar {
+  height: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  box-shadow: 0 0 10px var(--primary);
+  border-radius: 9999px;
+  transition: width 0.5s ease;
+}
+
+/* Phrase Item */
+.phrase-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  background: rgba(30, 41, 59, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.phrase-item:hover {
+  background: rgba(30, 41, 59, 0.7);
+  border-color: rgba(139, 92, 246, 0.3);
+}
+
+.phrase-item.selected {
+  background: rgba(139, 92, 246, 0.15);
+  border-color: var(--accent-purple);
+}
+
+/* Korean Text with Shadow */
+.korean-text {
+  font-family: var(--font-pretendard);
+  font-weight: 700;
+}
+
+.korean-text-glow {
+  text-shadow: 0 0 30px rgba(255, 255, 255, 0.15);
+}
+
+/* Animated Background */
+.gradient-bg {
+  background: linear-gradient(135deg, #0F172A 0%, #1E1B4B 50%, #0F172A 100%);
+  background-size: 200% 200%;
+  animation: gradient-shift 15s ease infinite;
+}
+
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Feature Card */
+.feature-card {
+  background: var(--card-dark);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 24px;
+  padding: 24px;
+  transition: all 0.3s ease;
+}
+
+.feature-card:hover {
+  border-color: rgba(139, 92, 246, 0.4);
+  box-shadow: 0 0 30px rgba(139, 92, 246, 0.1);
+}
+
+/* Badge/Pill */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.badge-primary {
+  background: rgba(139, 92, 246, 0.1);
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  color: var(--accent-purple);
+}
+
+.badge-success {
+  background: rgba(34, 197, 94, 0.1);
+  color: #22C55E;
+}
+
+.badge-pink {
+  background: rgba(236, 72, 153, 0.1);
+  border: 1px solid rgba(236, 72, 153, 0.3);
+  color: var(--accent-pink);
+}
+
+/* Icon Container */
+.icon-container {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+}
+
+.icon-container-purple {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(139, 92, 246, 0.2));
+  color: #A78BFA;
+}
+
+.icon-container-pink {
+  background: linear-gradient(135deg, rgba(236, 72, 153, 0.2), rgba(244, 114, 182, 0.2));
+  color: var(--accent-pink);
+}
+
+/* Grid Overlay Effect */
+.grid-overlay {
+  background-image:
+    linear-gradient(rgba(46, 40, 57, 0.5) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(46, 40, 57, 0.5) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Typewriter animation */
+.typewriter {
+  overflow: hidden;
+  border-right: 2px solid var(--primary);
+  white-space: nowrap;
+  animation: typing 1s steps(20, end), blink-caret 0.75s step-end infinite;
+}
+
+@keyframes typing {
+  from {
+    width: 0
+  }
+
+  to {
+    width: 100%
+  }
+}
+
+@keyframes blink-caret {
+
+  from,
+  to {
+    border-color: transparent
+  }
+
+  50% {
+    border-color: var(--primary)
+  }
+}
